@@ -203,6 +203,7 @@ footer a{color:inherit;font-weight:600}
 const $=id=>document.getElementById(id);
 const EFF=0.92;
 const MAIL='chayaponlotto@gmail.com';
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfnKLHiQ69xWit8piioq_mTd719qUV6urI1siBoB8yx_cHE8g/formResponse';
 const CARS=[
 ['BYD Atto 3 Standard',49.92],['BYD Atto 3 Extended',60.48],['BYD Atto 2',45.12],['BYD Dolphin Standard',44.9],['BYD Dolphin Extended',60.48],['BYD Seagull',38.88],['BYD Seal Dynamic',61.44],['BYD Seal Premium',82.56],['BYD Seal AWD Performance',82.56],['BYD Sealion 7 Premium',82.56],['BYD Sealion 7 Performance',82.56],['BYD M6 Dynamic',55.4],['BYD M6 Extended',71.8],['BYD Han EV',85.44],['BYD Tang EV',108.8],['BYD e6',71.7],['Denza D9 EV',103.36],
 ['MG4 Standard',51],['MG4 Long Range',64],['MG4 XPOWER',64],['MG ZS EV (2022+)',50.3],['MG ZS EV (รุ่นเก่า)',44.5],['MG EP',50.3],['MG S5 EV Standard',49],['MG S5 EV Long Range',62],['MG Maxus 9',90],['MG Cyberster',77],
@@ -250,7 +251,7 @@ hRes:'ผลการคำนวณ',hTbl:'ตารางเปรียบเ
 note:'ผลลัพธ์เป็นค่าประมาณ ระดับแบตเตอรี่ที่แสดงบนรถอาจคลาดเคลื่อน ±2–3% ระบบคิดรวมการสูญเสียพลังงานระหว่างชาร์จแล้ว ความจุแบตเตอรี่ในรายการเป็นค่าโดยประมาณ โปรดตรวจสอบกับข้อมูลจำเพาะของรถ',
 hRev:'รีวิวและข้อเสนอแนะ',revIntro:'ความคิดเห็นของคุณช่วยให้เราพัฒนาเครื่องมือนี้ได้ดียิ่งขึ้น',revRate:'คะแนนความพึงพอใจ',revNameL:'ชื่อ (ไม่บังคับ)',revTextL:'ความคิดเห็นหรือข้อเสนอแนะ',revPh:'เช่น รุ่นรถที่ต้องการให้เพิ่ม หรือความคลาดเคลื่อนที่พบ',
 revSend:'ส่งรีวิว',revCopy:'คัดลอกข้อความ',revNote:'ส่งได้ทันที ไม่ต้องเข้าสู่ระบบ หรือติดต่อทางอีเมล',revSending:'กำลังส่ง…',revOk:'ขอบคุณสำหรับรีวิว ได้รับข้อความเรียบร้อยแล้ว',revFail:'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือคัดลอกข้อความแล้วส่งมาที่',
-revNeed:'กรุณาให้คะแนนหรือระบุความคิดเห็นก่อนส่ง',revCopied:'คัดลอกแล้ว กรุณาวางข้อความและส่งมาที่',revCopyFail:'ไม่สามารถคัดลอกได้ กรุณาเลือกข้อความด้วยตนเองแล้วส่งมาที่',star:'ดาว',
+revNeed:'กรุณาให้คะแนนก่อนส่ง',revCopied:'คัดลอกแล้ว กรุณาวางข้อความและส่งมาที่',revCopyFail:'ไม่สามารถคัดลอกได้ กรุณาเลือกข้อความด้วยตนเองแล้วส่งมาที่',star:'ดาว',
 mailSub:'รีวิว: เครื่องคำนวณค่าชาร์จรถยนต์ไฟฟ้า',mRate:'คะแนน',mName:'ชื่อ',mText:'ความคิดเห็น',
 devBy:'พัฒนาโดย',contact:'ติดต่อ:',made:'พัฒนาด้วยความช่วยเหลือจาก Claude AI',
 models:' รุ่น',noMatch:'ไม่พบรุ่นที่ค้นหา กรุณาระบุความจุแบตเตอรี่ด้านล่าง',customCap:' (ปรับความจุเอง)',custom:'กำหนดเอง',
@@ -266,7 +267,7 @@ hRes:'Results',hTbl:'Comparison table',thPay:'Amount',thAdd:'Added',thEnd:'Final
 note:'Results are estimates. The level shown in your vehicle may vary by ±2–3%. Charging losses are included. Listed battery capacities are approximate; please check your vehicle’s specifications.',
 hRev:'Reviews & feedback',revIntro:'Your feedback helps us improve this tool.',revRate:'Rating',revNameL:'Name (optional)',revTextL:'Comments or suggestions',revPh:'e.g. a model to add, or a discrepancy you noticed',
 revSend:'Send review',revCopy:'Copy text',revNote:'No sign-in needed. You can also reach us by email at',revSending:'Sending…',revOk:'Thank you — your review has been received.',revFail:'Unable to send. Please try again, or copy the text and send it to',
-revNeed:'Please add a rating or a comment before sending.',revCopied:'Copied. Please paste and send it to',revCopyFail:'Unable to copy. Please select the text and send it to',star:'star',
+revNeed:'Please select a rating before sending.',revCopied:'Copied. Please paste and send it to',revCopyFail:'Unable to copy. Please select the text and send it to',star:'star',
 mailSub:'Feedback: EV Charging Cost Calculator',mRate:'Rating',mName:'Name',mText:'Comments',
 devBy:'Developed by',contact:'Contact:',made:'Developed with assistance from Claude AI',
 models:' models',noMatch:'No matching model. Please enter the battery capacity below.',customCap:' (custom capacity)',custom:'Custom',
@@ -418,26 +419,28 @@ function revText(){
 function updateMail(){}
 function revMsg(k){
   $('revMsg').innerHTML='';
-  const s=document.createElement('span');s.textContent=t(k)+' ';
-  const b=document.createElement('b');b.textContent=MAIL;
-  $('revMsg').append(s,b);
+  const s=document.createElement('span');s.textContent=t(k)+' ';$('revMsg').append(s);
+  if(k==='revNeed')return;
+  const b=document.createElement('b');b.textContent=MAIL;$('revMsg').append(b);
 }
 $('stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stars=+b.dataset.s;renderStars();$('stars').querySelector(`[data-s="${stars}"]`).focus()});
 let sending=false;
 $('revForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(sending)return;
-  if(!revText()){revMsg('revNeed');return}
+  if(!stars){revMsg('revNeed');return}
   if($('revHoney').value)return;
   sending=true;const btn=$('revSend');btn.disabled=true;btn.textContent=t('revSending');
   let ok=false;
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
   try{
-    const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:t('mailSub')+(stars?' '+'★'.repeat(stars):''),_template:'table',_captcha:'false',
-        rating:stars?stars+'/5':'-',name:$('revName').value.trim()||'-',message:$('revText').value.trim()||'-',lang:st.lang,page:location.href})});
-    const j=await r.json().catch(()=>({}));
-    ok=r.ok&&String(j.success)==='true';
+    const name=$('revName').value.trim(),msg=$('revText').value.trim();
+    const body=new URLSearchParams({'entry.1067828414':String(stars),
+      'entry.1210333609':[msg||'-',name?`${t('mName')}: ${name}`:'',`lang: ${st.lang}`].filter(Boolean).join(' | ')});
+    await fetch(FORM,{method:'POST',mode:'no-cors',body,signal:ac.signal});
+    ok=true;
   }catch(err){}
+  clearTimeout(tm);
   sending=false;btn.disabled=false;btn.textContent=t('revSend');
   if(ok){stars=0;$('revName').value='';$('revText').value='';renderStars();$('revMsg').textContent=t('revOk')}
   else revMsg('revFail');
