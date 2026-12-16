@@ -177,10 +177,11 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
     <div class="fld"><label for="revName" data-i="revNameL">ชื่อ (ไม่ใส่ก็ได้)</label><div class="in"><input id="revName" maxlength="40" autocomplete="nickname"></div></div>
     <div class="fld"><label for="revText" data-i="revTextL">ความคิดเห็น / ข้อเสนอแนะ</label><textarea id="revText" rows="4" maxlength="1000"></textarea></div>
     <div class="acts">
-      <a class="btn" id="revSend" href="mailto:chayaponlotto@gmail.com" target="_blank" rel="noopener" data-i="revSend">ส่งรีวิวทางอีเมล</a>
+      <input type="text" name="_honey" id="revHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button type="submit" class="btn" id="revSend" data-i="revSend">ส่งรีวิว</button>
       <button type="button" class="btn ghost" id="revCopy" data-i="revCopy">คัดลอกข้อความ</button>
     </div>
-    <p class="msg" id="revMsg"><span data-i="revNote">กดส่งแล้วแอปอีเมลจะเปิดพร้อมข้อความ แค่กดส่งอีกครั้ง หรือคัดลอกข้อความไปส่งที่</span> <b>chayaponlotto@gmail.com</b></p>
+    <p class="msg" id="revMsg"><span data-i="revNote">ส่งได้ทันที ไม่ต้องเข้าสู่ระบบ หรือติดต่อทางอีเมล</span> <b>chayaponlotto@gmail.com</b></p>
   </form>
 </section>
 
@@ -248,7 +249,7 @@ hRate:'อัตราค่าไฟฟ้า',perL:'ช่วงเวลา�
 hRes:'ผลการคำนวณ',hTbl:'ตารางเปรียบเทียบ',thPay:'ยอดเงิน',thAdd:'ชาร์จเพิ่ม',thEnd:'ระดับสุดท้าย',
 note:'ผลลัพธ์เป็นค่าประมาณ ระดับแบตเตอรี่ที่แสดงบนรถอาจคลาดเคลื่อน ±2–3% ระบบคิดรวมการสูญเสียพลังงานระหว่างชาร์จแล้ว ความจุแบตเตอรี่ในรายการเป็นค่าโดยประมาณ โปรดตรวจสอบกับข้อมูลจำเพาะของรถ',
 hRev:'รีวิวและข้อเสนอแนะ',revIntro:'ความคิดเห็นของคุณช่วยให้เราพัฒนาเครื่องมือนี้ได้ดียิ่งขึ้น',revRate:'คะแนนความพึงพอใจ',revNameL:'ชื่อ (ไม่บังคับ)',revTextL:'ความคิดเห็นหรือข้อเสนอแนะ',revPh:'เช่น รุ่นรถที่ต้องการให้เพิ่ม หรือความคลาดเคลื่อนที่พบ',
-revSend:'ส่งทางอีเมล',revCopy:'คัดลอกข้อความ',revNote:'ระบบจะเปิดแอปอีเมลพร้อมข้อความให้ กรุณากดส่งอีกครั้ง หรือคัดลอกข้อความแล้วส่งมาที่',
+revSend:'ส่งรีวิว',revCopy:'คัดลอกข้อความ',revNote:'ส่งได้ทันที ไม่ต้องเข้าสู่ระบบ หรือติดต่อทางอีเมล',revSending:'กำลังส่ง…',revOk:'ขอบคุณสำหรับรีวิว ได้รับข้อความเรียบร้อยแล้ว',revFail:'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือคัดลอกข้อความแล้วส่งมาที่',
 revNeed:'กรุณาให้คะแนนหรือระบุความคิดเห็นก่อนส่ง',revCopied:'คัดลอกแล้ว กรุณาวางข้อความและส่งมาที่',revCopyFail:'ไม่สามารถคัดลอกได้ กรุณาเลือกข้อความด้วยตนเองแล้วส่งมาที่',star:'ดาว',
 mailSub:'รีวิว: เครื่องคำนวณค่าชาร์จรถยนต์ไฟฟ้า',mRate:'คะแนน',mName:'ชื่อ',mText:'ความคิดเห็น',
 devBy:'พัฒนาโดย',contact:'ติดต่อ:',made:'พัฒนาด้วยความช่วยเหลือจาก Claude AI',
@@ -264,7 +265,7 @@ hRate:'Electricity rates',perL:'Charging period',pAuto:'Auto',hCalc:'Calculation
 hRes:'Results',hTbl:'Comparison table',thPay:'Amount',thAdd:'Added',thEnd:'Final level',
 note:'Results are estimates. The level shown in your vehicle may vary by ±2–3%. Charging losses are included. Listed battery capacities are approximate; please check your vehicle’s specifications.',
 hRev:'Reviews & feedback',revIntro:'Your feedback helps us improve this tool.',revRate:'Rating',revNameL:'Name (optional)',revTextL:'Comments or suggestions',revPh:'e.g. a model to add, or a discrepancy you noticed',
-revSend:'Send by email',revCopy:'Copy text',revNote:'Your email app will open with the message ready to send. Alternatively, copy the text and send it to',
+revSend:'Send review',revCopy:'Copy text',revNote:'No sign-in needed. You can also reach us by email at',revSending:'Sending…',revOk:'Thank you — your review has been received.',revFail:'Unable to send. Please try again, or copy the text and send it to',
 revNeed:'Please add a rating or a comment before sending.',revCopied:'Copied. Please paste and send it to',revCopyFail:'Unable to copy. Please select the text and send it to',star:'star',
 mailSub:'Feedback: EV Charging Cost Calculator',mRate:'Rating',mName:'Name',mText:'Comments',
 devBy:'Developed by',contact:'Contact:',made:'Developed with assistance from Claude AI',
@@ -414,10 +415,7 @@ function revText(){
   const name=$('revName').value.trim(),txt=$('revText').value.trim();
   return [stars?`${t('mRate')}: ${'★'.repeat(stars)}${'☆'.repeat(5-stars)} (${stars}/5)`:'',name?`${t('mName')}: ${name}`:'',txt?`${t('mText')}:\n${txt}`:''].filter(Boolean).join('\n\n');
 }
-function updateMail(){
-  const sub=t('mailSub')+(stars?` ${'★'.repeat(stars)}`:'');
-  $('revSend').href=`mailto:${MAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(revText())}`;
-}
+function updateMail(){}
 function revMsg(k){
   $('revMsg').innerHTML='';
   const s=document.createElement('span');s.textContent=t(k)+' ';
@@ -425,9 +423,25 @@ function revMsg(k){
   $('revMsg').append(s,b);
 }
 $('stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stars=+b.dataset.s;renderStars();$('stars').querySelector(`[data-s="${stars}"]`).focus()});
-$('revForm').addEventListener('input',updateMail);
-$('revForm').addEventListener('submit',e=>e.preventDefault());
-$('revSend').addEventListener('click',e=>{if(!revText()){e.preventDefault();revMsg('revNeed');return}revMsg('revNote')});
+let sending=false;
+$('revForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(sending)return;
+  if(!revText()){revMsg('revNeed');return}
+  if($('revHoney').value)return;
+  sending=true;const btn=$('revSend');btn.disabled=true;btn.textContent=t('revSending');
+  let ok=false;
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:t('mailSub')+(stars?' '+'★'.repeat(stars):''),_template:'table',_captcha:'false',
+        rating:stars?stars+'/5':'-',name:$('revName').value.trim()||'-',message:$('revText').value.trim()||'-',lang:st.lang,page:location.href})});
+    const j=await r.json().catch(()=>({}));
+    ok=r.ok&&String(j.success)==='true';
+  }catch(err){}
+  sending=false;btn.disabled=false;btn.textContent=t('revSend');
+  if(ok){stars=0;$('revName').value='';$('revText').value='';renderStars();$('revMsg').textContent=t('revOk')}
+  else revMsg('revFail');
+});
 $('revCopy').addEventListener('click',async()=>{
   const txt=revText();if(!txt){revMsg('revNeed');return}
   try{await navigator.clipboard.writeText(t('mailSub')+'\n\n'+txt);revMsg('revCopied')}catch(err){revMsg('revCopyFail')}
